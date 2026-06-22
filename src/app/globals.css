@@ -81,12 +81,16 @@
   padding: 0;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip; /* clip doesn't create a scroll container — safe on iOS Safari */
+}
+
+body {
   background-color: var(--color-surface);
   color: var(--color-on-background);
   font-family: var(--font-body);
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Pro Max Animations: The Magic */
@@ -136,22 +140,7 @@ html, body {
   animation: slidein-marquee 20s linear infinite;
 }
 
-/* Base overrides for hover states (Pro Max UI) */
+/* Base overrides for hover states (Brutalist UI) */
 a, button {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes buttonGlow {
-  0% { box-shadow: 0 0 10px var(--color-secondary-container); }
-  50% { box-shadow: 0 0 35px var(--color-secondary-container), 0 0 15px var(--color-secondary) inset; }
-  100% { box-shadow: 0 0 10px var(--color-secondary-container); }
-}
-
-.button-magic-glow {
-  animation: buttonGlow 3s infinite alternate;
-}
-.button-magic-glow:hover {
-  animation: none;
-  box-shadow: 0 0 50px var(--color-secondary-container), 0 0 25px var(--color-secondary) inset !important;
-  transform: scale(1.05) translateY(-2px);
+  transition: all 0.2s cubic-bezier(0.19, 1, 0.22, 1);
 }
